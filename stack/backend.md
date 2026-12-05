@@ -7,7 +7,7 @@ the default database and backend for any new project. it's also the storage, ful
 - **reach for it when**: always, unless the project already uses something else.
 - **watch out**: documents max out at 1 MiB. split anything that grows without bound (agent trace steps, chat messages) into its own documents.
 - **not this**: prisma + postgres, supabase, firebase.
-- **shipped in**: parc, tetravoice, tetraslamworld, re-zero, fashion
+- **shipped in**: parc, tetravoice, tetraslamworld, re-zero, fashion, nerv
 
 ### [convex-helpers](https://github.com/get-convex/convex-helpers)
 `customQuery` / `customMutation` with row-level security. all visibility rules live in one wrapper, and agent tools call the same functions as the ui, as the viewer in question.
@@ -22,7 +22,7 @@ durable building blocks. [workflow](https://www.convex.dev/components/workflow) 
 auth, roles, magic links, oauth. handles everything from a solo tool to multi-role invite-only platforms.
 - **watch out**: stay on 1.6.22 or later (GHSA-qq9h-g4jm-xgf3, magic-link takeover).
 - **not this**: clerk.
-- **shipped in**: parc, tetravoice, fashion
+- **shipped in**: parc, tetravoice, fashion, nerv
 
 ### [resend](https://resend.com) + [react email](https://react.email)
 transactional email written as components. scope sending keys to a subdomain.

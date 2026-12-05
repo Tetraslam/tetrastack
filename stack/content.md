@@ -4,7 +4,7 @@ rendering code, math, diagrams, and long-form text.
 
 ### [@pierre/diffs](https://diffs.com)
 diff and code rendering from pierre computer. it's built like devtools should be, and it's very extensible.
-- **shipped in**: tetracorp-website
+- **shipped in**: tetracorp-website, nerv
 
 ### [@pierre/trees](https://trees.software)
 file tree rendering from the same team as diffs. fast and very customizable. pair the two for anything that shows a repo.

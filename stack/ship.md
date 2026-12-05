@@ -4,11 +4,11 @@ tests, checks, and deploys.
 
 ### [vitest](https://vitest.dev)
 unit and integration tests.
-- **shipped in**: parc, tetraslamworld, decision-twins
+- **shipped in**: parc, tetraslamworld, decision-twins, nerv, computah
 
 ### [convex-test](https://www.npmjs.com/package/convex-test)
 runs convex functions in tests. test permissions through the real rls wrapper and real auth sessions, not mocked policy outcomes.
-- **shipped in**: parc, tetraslamworld
+- **shipped in**: parc, tetraslamworld, nerv
 
 ### [react doctor](https://www.react.doctor)
 catches the bad react agents tend to write. treat its findings as leads to check, not a score to max out, and write down the exceptions you've reviewed.

@@ -1,0 +1,26 @@
+# native
+
+desktop apps that are not a browser, and the local services under them. rust.
+
+### [rune](https://github.com/anomalyco/rune)
+anomaly's gpu ui toolkit for rust. the pick when the thing is a real desktop app and should feel instant: one native binary, no webview. views are plain functions of state, lists virtualize, text is selectable, and frames pace to the monitor. its best feature for agents: the app runs headless, so a scene can be driven by a script of keys and taps and saved as a picture or an accessibility tree, and the agent checks its own work.
+- **reach for it when**: a desktop app someone lives in all day (mail, an editor, a dashboard), where a webview's weight or latency would show. pair it with a local daemon (below) that owns the data, and keep the ui a thin client over http.
+- **watch out**: no released crate yet. pin a git rev, and patch its forked `wgpu`, `winit` and `parley` crates to the same rev in `Cargo.toml`.
+- **watch out**: a focused input gets keys before the app does. close an input without `tx.blur()` and single-key shortcuts die; change the row a caret sits in and the caret leaves unless you focus it again.
+- **watch out**: a headless `--snap` is taken before a `--script` runs unless you pass `--at <seconds>`, and add `--realtime` when the picture depends on anything asynchronous.
+- **watch out**: it draws no html. for html mail or docs, render to pixels elsewhere ([blitz](https://github.com/DioxusLabs/blitz) did this in post) and show the image.
+- **not this**: electron, tauri or webkitgtk for an app that has to feel native.
+- **shipped in**: post
+
+### a local daemon: [axum](https://github.com/tokio-rs/axum) + [rusqlite](https://github.com/rusqlite/rusqlite)
+the half of a desktop app that owns the data. one small http server on `127.0.0.1`, one sqlite file in wal mode with fts5 for search, and a server-sent-events route so the ui hears about changes instead of polling. it runs as a systemd user unit, so the ui can open and close while sync carries on.
+- **reach for it when**: the app has accounts, sync, or anything that should keep going with the window shut. the ui then stays a thin client, and scripts and agents can use the same http api.
+- **watch out**: keep per-keystroke queries off anything that counts rows. a lookup that also counted every message cost 40 ms a keystroke in post until it was split out.
+- **watch out**: when a change alters stored derived data, version it (a column and a constant) and remake in small batches at startup, so the lock is never held long.
+- **shipped in**: post
+
+### [blitz](https://github.com/DioxusLabs/blitz)
+an html and css renderer in rust with no browser behind it. renders a page to pixels, and can hand back where the text, links and images landed.
+- **reach for it when**: a native app has to show html it didn't write (mail, docs) and a webview is off the table.
+- **watch out**: beta. wide tables, xhtml doctypes and `display:block` table cells each needed a fix in post. render at one fixed width and cache the result.
+- **shipped in**: post

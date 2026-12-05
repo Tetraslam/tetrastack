@@ -14,7 +14,7 @@ CODE = os.path.expanduser("~/Programming")
 # projects worth showing as references. add one only when the owner says so
 REFS = ["parc", "tetravoice", "tetraslamworld", "rev-website", "tetrachat", "softmax", "tetrapod", "paintbrush",
         "omarchy-wrapped", "damnbruh-website", "fashion", "re-zero", "tetracorp-website", "delve-onsite",
-        "decision-twins", "post"]
+        "decision-twins", "post", "nerv", "computah"]
 # pick heading (lowercase, as it appears after "### ") -> package names that mean it is in use
 PICKS = {
     "vercel ai sdk": ["ai"], "vercel ai gateway": ["@ai-sdk/gateway"], "openrouter": ["@openrouter/ai-sdk-provider"],
