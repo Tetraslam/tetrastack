@@ -5,7 +5,7 @@ animation, shaders, and generative texture. this layer does the most to make som
 ### [motion](https://motion.dev)
 layout transitions, presence, gestures. load features lazily (`LazyMotion` + `domAnimation`) so the bundle only pays for what's used.
 - **not this**: `framer-motion` (the old package name).
-- **shipped in**: parc, tetravoice, tetrachat
+- **shipped in**: parc, tetravoice, tetrachat, decision-twins
 
 ### [torph](https://torph.lochie.me)
 dependency-free text morphing. the right way to animate text that changes in place: labels, counters, status lines.
@@ -13,7 +13,7 @@ dependency-free text morphing. the right way to animate text that changes in pla
 
 ### [paper shaders](https://shaders.paper.design)
 shader components for react (`@paper-design/shaders-react`). best on regions with no text over them, and best when they respond to interaction, like the dithering warp in delve-onsite's upload area that changes color and speeds up on hover.
-- **shipped in**: tetravoice, tetrachat, re-zero, delve-onsite, rev-website
+- **shipped in**: tetravoice, tetrachat, re-zero, delve-onsite, rev-website, omarchy-wrapped, fashion
 
 ### [vgpu](https://vgpu.sh)
 webgpu surfaces and effects. share one low-power device across the app, import it lazily, and fall back cleanly when there's no webgpu.

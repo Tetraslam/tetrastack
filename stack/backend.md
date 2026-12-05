@@ -26,7 +26,7 @@ auth, roles, magic links, oauth. handles everything from a solo tool to multi-ro
 
 ### [resend](https://resend.com) + [react email](https://react.email)
 transactional email written as components. scope sending keys to a subdomain.
-- **shipped in**: parc
+- **shipped in**: parc, tetracorp-website
 
 ### errors table, no sentry
 catch errors at every boundary you can (react error boundaries, mutation wrappers, route handlers) and write them to a convex `errors` table through one function. show them in an admin tab.

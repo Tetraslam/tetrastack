@@ -6,7 +6,7 @@ the frame every project starts in. web first; rune is the one for native desktop
 the default for anything with a server, auth, or more than one page.
 - **reach for it when**: it's a product, a site with data, or anything deployed to vercel.
 - **watch out**: this version is newer than most agents' training data. read `node_modules/next/dist/docs/` before writing code, and keep the agent rules block `next dev` writes into `AGENTS.md`.
-- **shipped in**: parc, tetravoice, tetraslamworld, rev-website, tetrachat, softmax
+- **shipped in**: parc, tetravoice, tetraslamworld, rev-website, tetrachat, softmax, damnbruh-website, fashion, re-zero, tetracorp-website, delve-onsite, decision-twins
 
 ### [vite](https://vite.dev)
 the default when it isn't a next app: spas, tools, desktop shells, playgrounds.
@@ -40,7 +40,7 @@ styling. design tokens live in css variables, so components read semantic names 
 lint and format in one fast tool.
 - **reach for it when**: always, for next and vite projects alike.
 - **not this**: eslint + prettier.
-- **shipped in**: parc, tetraslamworld, softmax, damnbruh-website
+- **shipped in**: parc, tetraslamworld, softmax, damnbruh-website, tetrapod
 
 ### [oxlint](https://oxc.rs)
 extra lint pass in vite projects, next to biome.
@@ -48,7 +48,7 @@ extra lint pass in vite projects, next to biome.
 
 ### [zod](https://zod.dev) 4
 schemas at every trust boundary: forms, api routes, agent tool inputs, env.
-- **shipped in**: parc, softmax, tetrachat, tetraslamworld
+- **shipped in**: parc, softmax, tetrachat, tetraslamworld, fashion, re-zero, tetracorp-website, decision-twins
 
 ### [nuqs](https://nuqs.dev)
 typesafe url search params as state. filters, tabs, open panels, and selected items belong in the url so they survive reloads and can be shared.
@@ -71,4 +71,4 @@ self-hosted fonts, no google fonts request. four roles, no more. ui and code are
 
 ### [next-themes](https://github.com/pacocoursey/next-themes)
 light/dark switching without a flash. design both themes on purpose, not dark as an inverted afterthought.
-- **shipped in**: parc, tetraslamworld, softmax
+- **shipped in**: parc, tetraslamworld, softmax, tetrapod, damnbruh-website, fashion, re-zero, tetracorp-website

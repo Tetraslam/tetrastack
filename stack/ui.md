@@ -25,11 +25,11 @@ the icon set. six weights (thin to bold, plus fill and duotone), so icons can ma
 
 ### [cmdk](https://github.com/dip/cmdk)
 the command palette. every app with more than a few actions gets ⌘k.
-- **shipped in**: parc, tetravoice, tetraslamworld, tetrachat
+- **shipped in**: parc, tetravoice, tetraslamworld, tetrachat, softmax, tetrapod, damnbruh-website, fashion, re-zero, tetracorp-website
 
 ### [sonner](https://sonner.emilkowal.ski)
 toasts.
-- **shipped in**: parc, tetravoice, tetraslamworld
+- **shipped in**: parc, tetravoice, tetraslamworld, softmax, tetrapod, damnbruh-website, fashion, re-zero, tetracorp-website
 
 ### [tiptap](https://tiptap.dev)
 rich text editing: composers, posts, notes. pair it with `@tiptap/markdown` so content stays portable.

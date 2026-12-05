@@ -17,7 +17,7 @@ catches the bad react agents tend to write. treat its findings as leads to check
 ### [vercel](https://vercel.com) + [vercel analytics](https://vercel.com/analytics)
 hosting for next apps, with preview deploys, plus privacy-friendly analytics.
 - **watch out**: deploy convex separately (`pnpm exec convex deploy`), and make sure each vercel environment points at the matching convex deployment.
-- **shipped in**: parc, tetraslamworld, softmax, damnbruh-website
+- **shipped in**: parc, tetraslamworld, softmax, damnbruh-website, tetracorp-website
 
 ## the check list
 
