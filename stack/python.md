@@ -10,8 +10,14 @@ the only way python gets installed, run or given a dependency. `uv add`, `uv run
 lint and format in one fast tool. the python counterpart of biome.
 - **not this**: black + flake8 + isort.
 
+### [ty](https://docs.astral.sh/ty)
+astral's type checker, written in rust: the third piece next to uv and ruff, fast enough to run on every save. `uv run ty check`.
+- **reach for it when**: any python that will be kept. put it in `./check` after ruff.
+- **watch out**: 1.0 came out on 2026-12-01, with two more releases that week. not yet tried here, so expect to pin it and to read its notes when a rule changes.
+- **not this**: mypy, pyright.
+
 ### [pytest](https://docs.pytest.org)
-tests. put the whole check in one script (`./check`: ruff, then pytest) so an agent runs what ci would.
+tests. put the whole check in one script (`./check`: ruff, ty, then pytest) so an agent runs what ci would.
 
 ### [modal](https://modal.com)
 gpus and long jobs without owning a server: a python function becomes a container with a gpu attached.

@@ -12,12 +12,25 @@ where the agents' own setup lives: `AGENTS.md`, skills, and opencode plugins. `t
 - **reach for it when**: something should be true for every agent on every project. write it once here.
 - **watch out**: a plugin earns its place by adding knowledge or one verb. if it needs permission rules to be safe, the design is wrong.
 
-### [flue](https://flueframework.com)
-a typescript framework for agents that live on a server: agents as files, durable sessions that resume after a crash, and channels (slack, github, discord) built in. from the astro team, on the pi harness.
-- **reach for it when**: the agent is a deployed product that people reach through a channel, not something driven from a terminal.
-- **watch out**: bookmarked, not yet tried here. its first-class deploy target is cloudflare, which is on the [never list](../rejected.md#never). deploy it with docker instead.
-
 ### [exe.dev](https://exe.dev)
 real virtual machines for agents: ssh in and you have root, they stay up, and they fork fast. a private computer an agent can keep, where a sandbox gets thrown away.
 - **reach for it when**: an agent needs its own always-on machine, or a place to run something for other people without it living on the laptop.
-- **watch out**: bookmarked, not yet tried here.
+- **shipped in**: computah
+
+### [ntfy](https://ntfy.sh), through the `notify` skill
+how an agent reaches the phone: a finished long job, a failure, something blocked on a decision.
+- **reach for it when**: the work outlasts the attention. not for anything said in the chat already.
+
+### sakuga
+the media cli: `sakuga make` runs any image, video, audio or 3d model and writes the result to disk, `sakuga look` turns any media file into one picture an agent can read. everything else is ordinary code around those two verbs.
+- **reach for it when**: any generated or edited media, and any time an agent has to check a video, a sound or a model it can't open.
+- **watch out**: check the result with `look` before showing it. never open or play media for the user; give the path.
+
+### [agent-browser](https://github.com/vercel-labs/agent-browser)
+a browser an agent drives from the shell: pages as accessibility snapshots with short element refs, so it clicks and types without guessing at pixels.
+- **reach for it when**: testing a web app the way a person would, or a site with no api. headless and muted.
+
+### [flue](https://flueframework.com)
+a typescript framework for agents that live on a server: agents as files, durable sessions that resume after a crash, and channels (slack, github, discord, telegram, linear) built in. from the astro team, on the pi harness.
+- **reach for it when**: the agent is a deployed product that people reach through a channel, not something driven from a terminal.
+- **watch out**: bookmarked, not yet tried here. deploy it to railway, docker or plain node, all first-class targets, with exe.dev or modal for its sandboxes. cloudflare is one of its targets too, and is on the [never list](../rejected.md#never).
