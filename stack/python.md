@@ -5,7 +5,7 @@ scripts, cli tools, ml, and anything that touches hardware.
 ### [uv](https://docs.astral.sh/uv)
 the only way python gets installed, run or given a dependency. `uv add`, `uv run`, a `uv.lock` in every project.
 - **not this**: pip, poetry, conda, a hand-made venv.
-- **shipped in**: delve-onsite
+- **shipped in**: tetravoice, tetrachat, tetrapod, re-zero, delve-onsite, decision-twins, catan-cle
 
 ### [ruff](https://docs.astral.sh/ruff)
 lint and format in one fast tool. the python counterpart of biome.
