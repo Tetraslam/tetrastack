@@ -26,6 +26,11 @@ records what a robot sees and does (cameras, joint angles, 3d poses) on one time
 - **reach for it when**: every robot run. log from the start, so there is a recording when something goes wrong.
 - **watch out**: used for real on 2026-11-24 (0.43, golem's `trace.py`): one pick and place with joint angles, the hand's path, the scene and a camera feed came to 5 mb. `rr.set_time("sim", duration=seconds)` is the current way to stamp time. the viewer sends anonymous usage data unless you run `rerun analytics disable`, which is done on this machine.
 
+### [lerobot](https://huggingface.co/docs/lerobot)
+robot learning: drivers, calibration, teleoperation and recording for the arm, datasets as synchronized video and parquet, and policies trained from them.
+- **reach for it when**: collecting demonstrations and training a policy for a real arm.
+- **watch out**: not yet tried here.
+
 ### [orbbec gemini 305](https://store.orbbec.com/products/gemini-305)
 the wrist camera: colour and depth, $229. depth starts at 4 cm, which is where a gripper works, and both sensors capture the whole frame at once, so images don't smear when the arm moves. read from python with [pyorbbecsdk](https://github.com/orbbec/pyorbbecsdk) (mit, no kernel patches).
 - **watch out**: seeed's wrist bracket is named for the d405 and the 305 together, but the fit is unchecked. lerobot has no orbbec support, so it would need a small adapter.
