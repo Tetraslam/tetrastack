@@ -10,13 +10,14 @@ entries marked "not yet tried here" were chosen from their docs on 2026-12-05. t
 
 ### [pytorch](https://pytorch.org)
 the framework. own the training step as an ordinary function, so one line of the algorithm can change without finding the right callback.
+- **watch out**: `torch.compile` on a function that is many small tensor operations (a physics step, a rules update) fuses them into a few kernels. in rally a ball step went from 1.5 ms to 0.1 ms with the same answers. three things it needs: tensors in and out with fixed shapes (do the work for every row and keep the answer where it is wanted, instead of picking rows out); no comparing a tensor with an `Enum`, which silently becomes `False`; and time it with `torch.cuda.synchronize()` around the piece, or the profiler bills the wait to whatever runs next.
 - **not this**: lightning, the hugging face trainer, or jax for anything that has to meet the rest of this layer.
 - **shipped in**: catan-cle
 
 ### [tyro](https://brentyi.github.io/tyro)
 experiment config: one typed dataclass is the command line, the defaults, the help text and the record of what ran. write the resolved values into the run directory.
 - **reach for it when**: anything with hyperparameters. [typer](python.md) is still the pick for a tool with commands.
-- **watch out**: not yet tried here.
+- **watch out**: used for real on 2026-12-05 (1.0.17, [athanor's rally](https://github.com/tetraslam/athanor/tree/master/builds/rally)): nested dataclasses become flags with dots (`--hyper.lr 1e-4`), a `Literal` becomes a choice, and a field's docstring becomes its help. `dataclasses.asdict` of the same object is the config snapshot. for a path with no flag, `tyro.conf.Positional[str]`.
 - **not this**: hydra, yaml plus flags, lists of `key=value` strings in a source file.
 
 ### jsonl, then parquet, read with [polars](https://pola.rs)

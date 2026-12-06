@@ -14,6 +14,8 @@ physics simulation, to test motion code before it moves real metal. scenes are p
     `scene.add_recorder(lambda: cam.render()[0].copy(), gs.recorders.VideoFile(filename="run.mp4", hz=60, fps=60, codec="libx264", codec_options={"preset": "medium", "crf": "17", "g": "60", "bf": "0"}))`
     the `.copy()` matters: the recorder encodes on another thread and the camera reuses one buffer for every picture.
     `g` is frames between whole pictures. check a result with `ffprobe -show_entries frame=pict_type`: one `I` for the whole file is the bad kind.
+  - many copies at once (`scene.build(n_envs=N)`) is fast enough to train on a laptop: 4,096 tables of two reBot arms step at about 700 a second on an RTX 5070 Ti, 2.8 million arm-steps a second (1.5.0, rally). every getter and setter then takes or returns a leading N. resetting some tables is `set_dofs_position(q, envs_idx=idx, zero_velocity=True)`.
+  - a small fast thing hitting a moving thing (a ball on a paddle) is better kept out of the engine: integrate it yourself from the links' poses and velocities. rally's ball is closed-form torch, tested without genesis at all.
   - seeed tuned and checked its contact numbers in mujoco. whether genesis honours all of them is unknown, so when the real arm disagrees with the simulation, suspect that first.
 - **not this**: mujoco.
 
