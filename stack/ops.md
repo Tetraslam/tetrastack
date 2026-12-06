@@ -19,6 +19,10 @@ how anything long-running stays up: a daemon, a sync, a watcher, a timer. a unit
 - **watch out**: restart a service by its unit (`systemctl --user restart name.service`). never kill a process by matching its command text.
 - **shipped in**: post
 
+### [mercury](https://mercury.com)
+the bank, and so also invoices and paying people: both are free there and have an [api](https://docs.mercury.com).
+- **reach for it when**: sending an invoice or paying a contractor. no separate invoicing tool.
+
 ### [tigris](https://www.tigrisdata.com)
 object storage: checkpoints, traces, eval artifacts, backups, anything too big for git. s3-compatible, driven with the `tigris` cli.
 - **reach for it when**: files outside a convex app. inside one, convex stores the files.

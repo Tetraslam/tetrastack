@@ -34,6 +34,11 @@ billing: plans, usage limits and credits, as a layer over your own stripe accoun
 - **watch out**: not yet tried here.
 - **not this**: building on stripe directly, polar.
 
+### [mppx](https://mpp.dev)
+charging agents: an api route or an mcp tool answers with http 402, the agent pays and retries. the typescript sdk for the machine payments protocol, with next middleware, and one endpoint serves both mpp and x402 buyers.
+- **reach for it when**: selling api calls or tool calls to other people's agents, per request or metered over a session.
+- **watch out**: not yet tried here.
+
 ### errors table, no sentry
 catch errors at every boundary you can (react error boundaries, mutation wrappers, route handlers) and write them to a convex `errors` table through one function. show them in an admin tab.
 - **reach for it when**: any app with users.
