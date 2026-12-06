@@ -64,7 +64,7 @@ rl post-training at multi-gpu scale with full control: megatron for training, sg
 ### [spindle](https://github.com/modal-labs/spindle)
 modal's tinker-compatible training server, deployed into your own modal workspace. you write the loop (`forward_backward`, `optim_step`, sample) and it runs lora training on a miles backend, billed as modal compute.
 - **reach for it when**: testing an algorithm or a reward without operating the trainer.
-- **watch out**: not yet tried here. v0.1.10, and the repository has no licence file, so use it but don't redistribute it.
+- **watch out**: not yet tried here. v0.1.10.
 - **not this**: a hosted training api billed per token (tinker, river, fireworks).
 
 ### [verifiers](https://github.com/PrimeIntellect-ai/verifiers)
@@ -128,14 +128,13 @@ control vectors from contrasting prompts in a few lines, with gguf export for ll
 
 ### [loom-mcp](https://github.com/lyramakesmusic/loom-mcp)
 base-model writing as a tree an agent can drive: several short continuations, pick one, repeat.
-- **watch out**: a personal tool with no licence file.
 
 ## kernels
 
 ### [cute dsl](https://github.com/NVIDIA/cutlass)
 gpu kernels with explicit layouts and tiling, in python. flashattention-4 is written in it.
 - **reach for it when**: any custom kernel. models write the kernels, and they know cute better than the alternatives.
-- **watch out**: not yet tried here. nvidia only, and the python dsl is under nvidia's eula while cutlass itself is bsd.
+- **watch out**: not yet tried here. nvidia only.
 - **not this**: thunderkittens, for the same reason.
 
 ## reinforcement learning
@@ -160,7 +159,7 @@ speech to text on the device. dictation is the app; `hex transcribe`, a local ap
 
 ### [fish audio drama 3](https://huggingface.co/fishaudio/drama-3)
 speech with a cloned voice: first audio in under 100 ms on an h200. run it on modal through sglang-omni, which it supports from launch.
-- **watch out**: not yet run here. 35b parameters with 3b active: the int4 build is 22 gb, so it does not fit a 12 gb card. the fish audio community licence allows research and personal use for free and commercial use only under a revenue limit, forbids offering it as a hosted service, and forbids training other speech models on its output.
+- **watch out**: not yet run here. 35b parameters with 3b active: the int4 build is 22 gb, so it does not fit a 12 gb card.
 
 ## papers
 
