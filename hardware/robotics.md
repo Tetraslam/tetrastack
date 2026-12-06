@@ -10,8 +10,9 @@ physics simulation, to test motion code before it moves real metal. scenes are p
   - with the gripper pointing straight down the fingertips top out near 10 cm, because the wrist bends only 90 degrees.
   - the api moved in ten days: `start_recording` now takes the filename, and `stop_recording` takes nothing.
   - first build 87 seconds, then about 10 from the cache. a whole pick and place with a 60 fps recording runs in 16.
-  - don't record video with `camera.start_recording` (1.5.0). it picks the graphics card's encoder at its lowest-latency setting and gives no way to change it. the file has one whole picture at the start and thousands of frames that only store changes, so errors around anything moving pile up and show as tearing in a player, and the video can't be scrubbed. use the recorder instead, added before `scene.build()` and ended with `scene.stop_recording()`:
-    `scene.add_recorder(lambda: cam.render()[0], gs.recorders.VideoFile(filename="run.mp4", hz=60, fps=60, codec="libx264", codec_options={"preset": "medium", "crf": "17", "g": "60"}))`
+  - don't record video with `camera.start_recording` (1.5.0). it picks the graphics card's encoder at its lowest-latency setting and gives no way to change it. the file has one whole picture at the start and thousands of frames that only store changes, so the video can't be scrubbed and a player that slips once never recovers. use the recorder instead, added before `scene.build()` and ended with `scene.stop_recording()`:
+    `scene.add_recorder(lambda: cam.render()[0].copy(), gs.recorders.VideoFile(filename="run.mp4", hz=60, fps=60, codec="libx264", codec_options={"preset": "medium", "crf": "17", "g": "60", "bf": "0"}))`
+    the `.copy()` matters: the recorder encodes on another thread and the camera reuses one buffer for every picture.
     `g` is frames between whole pictures. check a result with `ffprobe -show_entries frame=pict_type`: one `I` for the whole file is the bad kind.
   - seeed tuned and checked its contact numbers in mujoco. whether genesis honours all of them is unknown, so when the real arm disagrees with the simulation, suspect that first.
 - **not this**: mujoco.
