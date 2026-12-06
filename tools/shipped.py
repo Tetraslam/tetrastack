@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check each pick's "shipped in" line against what the projects actually depend on.
+"""Check each pick's "shipped in" line against what the projects actually depend on (package.json and pyproject.toml).
 
   python3 tools/shipped.py            report only
   python3 tools/shipped.py --write    also add the missing projects to the lines. it never removes one
@@ -7,14 +7,14 @@
 Only reference projects count: the ones named in REFS below, which the owner has said are good
 enough to point at. A project is not a reference just because it uses a pick.
 """
-import glob, json, os, re, sys
+import glob, json, os, re, sys, tomllib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CODE = os.path.expanduser("~/Programming")
 # projects worth showing as references. add one only when the owner says so
 REFS = ["parc", "tetravoice", "tetraslamworld", "rev-website", "tetrachat", "softmax", "tetrapod", "paintbrush",
         "omarchy-wrapped", "damnbruh-website", "fashion", "re-zero", "tetracorp-website", "delve-onsite",
-        "decision-twins", "post", "nerv", "computah"]
+        "decision-twins", "post", "nerv", "computah", "catan-cle"]
 # pick heading (lowercase, as it appears after "### ") -> package names that mean it is in use
 PICKS = {
     "vercel ai sdk": ["ai"], "vercel ai gateway": ["@ai-sdk/gateway"], "openrouter": ["@openrouter/ai-sdk-provider"],
@@ -29,6 +29,13 @@ PICKS = {
     "ui sdk": ["@ui-sdk/react", "@ui-sdk/core"], "phosphor": ["@phosphor-icons/react"], "cmdk": ["cmdk"],
     "sonner": ["sonner"], "tiptap": ["@tiptap/react", "@tiptap/core"], "dnd-kit": ["@dnd-kit/core"],
     "use-stick-to-bottom": ["use-stick-to-bottom"],
+    # python packages, from pyproject.toml
+    "ruff": ["ruff"], "ty": ["ty"], "pytest": ["pytest"], "modal": ["modal"], "typer + rich": ["typer"],
+    "pydantic": ["pydantic"], "pytorch": ["torch"], "tyro": ["tyro"], "marimo": ["marimo"], "einops": ["einops"],
+    "jaxtyping + beartype": ["jaxtyping"], "harbor": ["harbor"], "inspect ai": ["inspect-ai"],
+    "inspect scout": ["inspect-scout"], "nnsight + nnterp": ["nnsight"], "repeng": ["repeng"],
+    "verifiers": ["verifiers"], "prime-rl": ["prime-rl"], "renderers": ["renderers"], "lancedb": ["lancedb"],
+    "pufferlib": ["pufferlib"],
 }
 
 
@@ -44,6 +51,19 @@ def deps(project):
                 continue
             for key in ("dependencies", "devDependencies"):
                 found |= set(data.get(key) or {})
+    for pat in ("pyproject.toml", "*/pyproject.toml"):
+        for path in glob.glob(os.path.join(CODE, project, pat)):
+            if ".venv" in path:
+                continue
+            try:
+                data = tomllib.load(open(path, "rb"))
+            except (OSError, ValueError):
+                continue
+            proj = data.get("project") or {}
+            reqs = list(proj.get("dependencies") or [])
+            for group in list((proj.get("optional-dependencies") or {}).values()) + list((data.get("dependency-groups") or {}).values()):
+                reqs += [r for r in group if isinstance(r, str)]
+            found |= {re.split(r"[\s<>=!~\[;@]", r.strip(), maxsplit=1)[0].lower().replace("_", "-") for r in reqs}
     return found
 
 

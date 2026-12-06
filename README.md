@@ -2,13 +2,13 @@
 
 # tetrastack
 
-**the libraries, references, and rejections behind everything i build for the web**
+**the libraries, tools, references, and rejections behind everything i build**
 
 [stack](#the-stack) · [taste](taste.md) · [voice](voice.md) · [perf](perf.md) · [rejected](rejected.md) · [skill](SKILL.md)
 
 </div>
 
-every entry here has shipped in a real project ([parc](https://parc.rev.school), [tetraslam.world](https://tetraslam.world), tetravoice, and others) or earned its place in my [taste collection](https://tetraslam.world/taste). it's written for agents first: point one at this repo and it builds the way i would.
+every entry here has shipped in a real project ([parc](https://parc.rev.school), [tetraslam.world](https://tetraslam.world), tetravoice, and others) earned its place in my [taste collection](https://tetraslam.world/taste), or says plainly that it's not yet tried. it's written for agents first: point one at this repo and it builds the way i would.
 
 ## use it
 
@@ -16,7 +16,7 @@ ask your agent:
 
 > build me a ____. use github.com/tetraslam/tetrastack for the stack and taste.
 
-to make it permanent, install it as a skill. it then loads on its own whenever a web project starts:
+to make it permanent, install it as a skill. it then loads on its own whenever a project starts:
 
 ```sh
 git clone https://github.com/tetraslam/tetrastack ~/Programming/tetrastack
@@ -40,7 +40,7 @@ the skill also handles the other direction. "add torph to tetrastack, it's the r
 | [python](stack/python.md) | uv · ruff · ty · pytest · modal · typer + rich · pydantic |
 | [ml](stack/ml.md) | pytorch · tyro · jsonl + parquet + polars · marimo · miles · spindle · verifiers + prime-rl · vllm + sglang · harbor · inspect · nnsight · lancedb · hex · drama 3 |
 | [agents](stack/agents.md) | opencode · dotagents · exe.dev · ntfy · sakuga · agent-browser · flue |
-| [ops](stack/ops.md) | tailscale · 1password cli · systemd user units |
+| [ops](stack/ops.md) | tailscale · 1password cli · systemd user units · tigris |
 
 each entry says what it is, when to reach for it, what to watch out for, and where it shipped.
 

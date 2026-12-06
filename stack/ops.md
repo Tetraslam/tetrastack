@@ -18,3 +18,8 @@ how anything long-running stays up: a daemon, a sync, a watcher, a timer. a unit
 - **reach for it when**: a process should outlive the terminal that started it, start at login, or run on a schedule.
 - **watch out**: restart a service by its unit (`systemctl --user restart name.service`). never kill a process by matching its command text.
 - **shipped in**: post
+
+### [tigris](https://www.tigrisdata.com)
+object storage: checkpoints, traces, eval artifacts, backups, anything too big for git. s3-compatible, driven with the `tigris` cli.
+- **reach for it when**: files outside a convex app. inside one, convex stores the files.
+- **watch out**: a modal volume is a working copy, not the only copy of anything worth keeping.

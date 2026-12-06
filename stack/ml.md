@@ -2,7 +2,7 @@
 
 training, evals, interpretability and serving. tools only: how to seed a run or lay out a checkpoint is judgment for the project, not a pick.
 
-kept elsewhere, not repeated here: [uv, ruff, ty and modal](python.md), [openrouter and opentraces](ai.md), [genesis, lerobot and rerun](../hardware/robotics.md).
+kept elsewhere, not repeated here: [uv, ruff, ty and modal](python.md), [tigris](ops.md) for checkpoints and artifacts, [openrouter](ai.md), [genesis, lerobot and rerun](../hardware/robotics.md).
 
 entries marked "not yet tried here" were chosen from their docs on 2026-12-05. the first real use decides whether they stay.
 
@@ -11,6 +11,7 @@ entries marked "not yet tried here" were chosen from their docs on 2026-12-05. t
 ### [pytorch](https://pytorch.org)
 the framework. own the training step as an ordinary function, so one line of the algorithm can change without finding the right callback.
 - **not this**: lightning, the hugging face trainer, or jax for anything that has to meet the rest of this layer.
+- **shipped in**: catan-cle
 
 ### [tyro](https://brentyi.github.io/tyro)
 experiment config: one typed dataclass is the command line, the defaults, the help text and the record of what ran. write the resolved values into the run directory.
@@ -40,7 +41,7 @@ tensor shapes and dtypes in the signature, checked when the function runs. works
 - **reach for it when**: the boundaries of a model, where a wrong shape would otherwise travel.
 - **watch out**: not yet tried here.
 
-## compute and storage
+## compute
 
 ### [sf autoresearch](https://autoresearch.sfcompute.com)
 sf compute's platform for agent-driven ml, for what one modal function doesn't cover: a whole node kept for hours, sweeps, clusters with infiniband. driven by the `autor` cli (`autor node create --chip h100 --wait`, `autor run <node> -- <command>`) or its mcp server, which is named givemeanode.
@@ -50,16 +51,13 @@ sf compute's platform for agent-driven ml, for what one modal function doesn't c
 ### [hugging face hub](https://huggingface.co/docs/hub)
 released models, adapters and datasets. download by full commit revision, never by branch.
 
-### [tigris](https://www.tigrisdata.com)
-everything else: checkpoints, traces, activation shards, eval artifacts. s3-compatible, driven with the `tigris` cli.
-- **watch out**: a modal volume is the working copy, not the only copy of anything worth keeping.
-
 ## training
 
 ### [miles](https://github.com/radixark/miles)
 rl post-training at multi-gpu scale with full control: megatron for training, sglang for rollouts, your own rollout code between them.
 - **reach for it when**: the experiment needs the whole stack in hand.
 - **watch out**: distributed debugging is yours. v0.2.0, 2026-11-12.
+- **shipped in**: catan-cle
 
 ### [spindle](https://github.com/modal-labs/spindle)
 modal's tinker-compatible training server, deployed into your own modal workspace. you write the loop (`forward_backward`, `optim_step`, sample) and it runs lora training on a miles backend, billed as modal compute.
@@ -96,6 +94,7 @@ vector search as a library: embeddings sit next to the rows they describe, in fi
 open-weight models on rented gpus. vllm by default; sglang for rollouts with shared prefixes and for speech models through sglang-omni.
 - **watch out**: benchmark with real requests before switching between them.
 - **not this**: text-generation-inference, which is archived.
+- **shipped in**: catan-cle, tetrachat, tetravoice
 
 ### [llama.cpp](https://github.com/ggml-org/llama.cpp)
 models on this machine: a named gguf file, an explicit context length, `llama-server` or `llama-cli`.
@@ -110,6 +109,7 @@ agent tasks graded in containers. a task is a directory (instruction, environmen
 ### [inspect ai](https://inspect.aisi.org.uk)
 model-level evals: a dataset, a solver, scorers and a log with every example in it.
 - **reach for it when**: comparing models, prompts, judges or interventions. [inspect-harbor](https://github.com/meridianlabs-ai/inspect_harbor) runs harbor tasks inside it.
+- **shipped in**: catan-cle
 
 ### [inspect scout](https://meridianlabs-ai.github.io/inspect_scout)
 reads transcripts from harbor, inspect and coding agents, runs scanners over them and writes parquet. one result format across every harness.

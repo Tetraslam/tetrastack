@@ -8,8 +8,14 @@ the one interface to every agent and model. one background server owns all sessi
 - **watch out**: machines (running tools on another computer from the same session) exist behind an experimental flag as of 2.4.5. wait for that instead of building a substitute.
 
 ### [dotagents](https://github.com/tetraslam/dotagents)
-where the agents' own setup lives: `AGENTS.md`, skills, and opencode plugins. `tell` is the model for a plugin: three verbs (`who`, `tell`, `claim`) that cover all cross-session work in about 500 lines.
+the whole setup of the agent used every day, and the example to copy. everything an agent here knows or can do is in it:
+- a working agreement in `AGENTS.md`: how to act, a systems-design gate, and a work loop that doesn't end at the pull request.
+- subagents on other model families (`astra`, `neon`, `fable`), plus `researcher`, `superagent` and `watcher`.
+- plugins: `tell` (three verbs, `who`, `tell` and `claim`, for all cross-session work), `pr` (wait for checks, read and resolve review threads), `artifacts`, `gateway-routes`.
+- mcp servers: context7, firecrawl, alphaxiv, linear, notion, github, x.
+- skills: critique, distill-notes, tetracover, xurl, agent-browser.
 - **reach for it when**: something should be true for every agent on every project. write it once here.
+- **reach for it when**: designing any new agent. give it context as thorough as this one has: its agreement, its tools and its limits written down, not left to the model.
 - **watch out**: a plugin earns its place by adding knowledge or one verb. if it needs permission rules to be safe, the design is wrong.
 
 ### [exe.dev](https://exe.dev)

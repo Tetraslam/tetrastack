@@ -18,6 +18,14 @@ used before and replaced. existing projects can keep these. new projects shouldn
 | newsreader | source serif 4 | preferred the reading texture |
 | streamdown | @pierre/words | much faster, one wasm core for react, server html and the terminal, and math without katex |
 | jetbrains mono | commit mono | quieter, and reads less like an editor screenshot |
+| wandb, tensorboard | jsonl, parquet, polars | results an agent can read and compare from files, with no dashboard |
+| yaml plus flags for experiment config | tyro on a typed dataclass | one definition is the command line, the defaults and the record of what ran |
+| jupyter | marimo | notebooks as plain python files |
+| pandas | polars | faster, and one engine from the shell to the notebook |
+| mypy, pyright | ty | fast enough to run on every save |
+| peft + trl scripts, verl | miles, spindle, prime-rl | one stack from a first test to multi-gpu runs |
+| thunderkittens | cute dsl | models write the kernels, and they know cute better |
+| hand-rolled hidden-state extraction | nnsight + nnterp | the same code on every model family |
 
 ## never
 
@@ -36,3 +44,11 @@ used before and replaced. existing projects can keep these. new projects shouldn
 | "agents" without tools | an agent can always call tools and take multiple steps |
 | google fonts over the network | self-host with fontsource |
 | `pip install` | `uv add` |
+| training apis billed per token (tinker, river, fireworks) | run spindle on modal instead |
+| lightning, the hugging face trainer | own the training step as an ordinary function |
+| hydra | tyro |
+| ollama | llama.cpp, with a named file and explicit settings |
+| a vector database running as a service | convex's vector search, or lancedb outside convex |
+| standalone synthetic-data pipelines | generate data by running a model through a verifiers environment |
+| mujoco and the simulators built on it | genesis |
+| torchtune, text-generation-inference, brax, tensorzero | abandoned or archived |
