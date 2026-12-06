@@ -70,6 +70,7 @@ modal's tinker-compatible training server, deployed into your own modal workspac
 ### [verifiers](https://github.com/PrimeIntellect-ai/verifiers)
 environments for llms: a task set, a harness and a runtime, defined once and used both to evaluate a model and to train it.
 - **reach for it when**: a task that will be trained on, or shared. published environments live on prime intellect's environments hub.
+- **reach for it when**: generating training data. run a strong model through the environment, keep the rollouts that score well, and that is the dataset. no separate pipeline tool.
 - **watch out**: not yet tried here. pin it: the package is 0.5 while the interface is called v1.
 
 ### [prime-rl](https://github.com/PrimeIntellect-ai/prime-rl)
