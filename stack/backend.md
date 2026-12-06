@@ -28,6 +28,12 @@ auth, roles, magic links, oauth. handles everything from a solo tool to multi-ro
 transactional email written as components. scope sending keys to a subdomain.
 - **shipped in**: parc, tetracorp-website
 
+### [autumn](https://useautumn.com)
+billing: plans, usage limits and credits, as a layer over your own stripe account. it has a [convex component](https://www.convex.dev/components/autumn) and a [better auth plugin](https://better-auth.com/docs/plugins/autumn).
+- **reach for it when**: a product charges money, above all one priced by usage.
+- **watch out**: not yet tried here.
+- **not this**: building on stripe directly, polar.
+
 ### errors table, no sentry
 catch errors at every boundary you can (react error boundaries, mutation wrappers, route handlers) and write them to a convex `errors` table through one function. show them in an admin tab.
 - **reach for it when**: any app with users.

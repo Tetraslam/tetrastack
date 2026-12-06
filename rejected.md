@@ -18,6 +18,7 @@ used before and replaced. existing projects can keep these. new projects shouldn
 | newsreader | source serif 4 | preferred the reading texture |
 | streamdown | @pierre/words | much faster, one wasm core for react, server html and the terminal, and math without katex |
 | jetbrains mono | commit mono | quieter, and reads less like an editor screenshot |
+| polar | autumn | a great product, but every new thing listed for sale went through a compliance review |
 | wandb, tensorboard | jsonl, parquet, polars | results an agent can read and compare from files, with no dashboard |
 | yaml plus flags for experiment config | tyro on a typed dataclass | one definition is the command line, the defaults and the record of what ran |
 | jupyter | marimo | notebooks as plain python files |

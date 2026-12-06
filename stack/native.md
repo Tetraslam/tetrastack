@@ -24,3 +24,35 @@ an html and css renderer in rust with no browser behind it. renders a page to pi
 - **reach for it when**: a native app has to show html it didn't write (mail, docs) and a webview is off the table.
 - **watch out**: beta. wide tables, xhtml doctypes and `display:block` table cells each needed a fix in post. render at one fixed width and cache the result.
 - **shipped in**: post
+
+## rust itself
+
+for any rust, desktop app or not.
+
+### [clap](https://docs.rs/clap)
+command lines, derived from a struct.
+- **shipped in**: post
+
+### [tokio](https://tokio.rs)
+the async runtime.
+- **shipped in**: post
+
+### [reqwest](https://docs.rs/reqwest) on rustls
+http client. turn off default features and use `rustls-tls`, so the binary needs no openssl.
+- **shipped in**: post
+
+### [anyhow](https://docs.rs/anyhow)
+errors in an application: `?` everywhere, with context added where it helps.
+- **shipped in**: post
+
+### [tracing](https://docs.rs/tracing)
+logs and spans, filtered by an environment variable.
+- **shipped in**: post
+
+### [clippy](https://doc.rust-lang.org/clippy) + [rustfmt](https://github.com/rust-lang/rustfmt)
+lint and format. put both in `./check` with the tests, so an agent runs what ci would.
+
+### [cargo-nextest](https://nexte.st)
+the test runner: faster than `cargo test`, with each test's output kept separate.
+- **watch out**: not yet tried here.
+

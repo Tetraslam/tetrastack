@@ -30,13 +30,13 @@ the skill also handles the other direction. "add torph to tetrastack, it's the r
 | layer | default picks |
 | --- | --- |
 | [app](stack/app.md) | next 16 · vite outside next · pnpm · tailwind 4 · biome · zod · nuqs |
-| [backend](stack/backend.md) | convex · convex-helpers rls · better auth · resend + react email · an errors table instead of sentry |
+| [backend](stack/backend.md) | convex · convex-helpers rls · better auth · autumn · resend + react email · an errors table instead of sentry |
 | [ai](stack/ai.md) | ai sdk + gateway · ai elements · @pierre/words · opentraces with outcomes · firecrawl |
 | [ui](stack/ui.md) | ui sdk · shadcn on ui sdk or base ui · phosphor · cmdk · sonner · tiptap · dnd-kit · use-stick-to-bottom · hitbox |
 | [motion](stack/motion.md) | motion · torph · paper shaders · vgpu · dither · dot matrix · conway |
 | [content](stack/content.md) | @pierre/diffs · @pierre/trees · @pierre/highlights · shiki · katex · mermaid · unified |
 | [ship](stack/ship.md) | vitest · convex-test · react doctor · vercel + analytics |
-| [native](stack/native.md) | rune · a local daemon on axum + sqlite · blitz |
+| [native](stack/native.md) | rune · a local daemon on axum + sqlite · blitz · clap · tokio · clippy + rustfmt · nextest |
 | [python](stack/python.md) | uv · ruff · ty · pytest · modal · typer + rich · pydantic |
 | [ml](stack/ml.md) | pytorch · tyro · jsonl + parquet + polars · marimo · miles · spindle · verifiers + prime-rl · vllm + sglang · harbor · inspect · nnsight · lancedb · hex · drama 3 |
 | [agents](stack/agents.md) | opencode · dotagents · exe.dev · ntfy · sakuga · agent-browser · flue |
