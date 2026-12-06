@@ -81,6 +81,14 @@ turns a multi-turn rollout into exactly the tokens the model saw, instead of re-
 - **reach for it when**: any rl loop that trains on sampled conversations.
 - **watch out**: not yet tried here.
 
+## retrieval
+
+### [lancedb](https://lancedb.com)
+vector search as a library: embeddings sit next to the rows they describe, in files on disk or in a bucket, with no server.
+- **reach for it when**: retrieval in a python project that has no convex. with convex, use its own vector search.
+- **watch out**: not yet tried here.
+- **not this**: a vector database running as a service.
+
 ## serving
 
 ### [vllm](https://docs.vllm.ai) and [sglang](https://docs.sglang.ai)
@@ -126,12 +134,15 @@ base-model writing as a tree an agent can drive: several short continuations, pi
 
 ### [cute dsl](https://github.com/NVIDIA/cutlass)
 gpu kernels with explicit layouts and tiling, in python. flashattention-4 is written in it.
+- **reach for it when**: any custom kernel. models write the kernels, and they know cute better than the alternatives.
 - **watch out**: not yet tried here. nvidia only, and the python dsl is under nvidia's eula while cutlass itself is bsd.
+- **not this**: thunderkittens, for the same reason.
 
 ## reinforcement learning
 
 ### [pufferlib](https://puffer.ai)
 fast rl without llms: environments written in c with a cuda trainer.
+- **reach for it when**: agents for games.
 - **watch out**: not yet tried here. you write the environment its way; the python wrapper it used to be is gone.
 
 ## browser
@@ -146,6 +157,10 @@ runs a supported model in the page: embeddings, speech, vision.
 
 ### [hex](https://anoma.ly/hex)
 speech to text on the device. dictation is the app; `hex transcribe`, a local api and a typescript sdk give the same model to your own tools.
+
+### [fish audio drama 3](https://huggingface.co/fishaudio/drama-3)
+speech with a cloned voice: first audio in under 100 ms on an h200. run it on modal through sglang-omni, which it supports from launch.
+- **watch out**: not yet run here. 35b parameters with 3b active: the int4 build is 22 gb, so it does not fit a 12 gb card. the fish audio community licence allows research and personal use for free and commercial use only under a revenue limit, forbids offering it as a hosted service, and forbids training other speech models on its output.
 
 ## papers
 

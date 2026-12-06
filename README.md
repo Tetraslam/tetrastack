@@ -38,7 +38,7 @@ the skill also handles the other direction. "add torph to tetrastack, it's the r
 | [ship](stack/ship.md) | vitest · convex-test · react doctor · vercel + analytics |
 | [native](stack/native.md) | rune · a local daemon on axum + sqlite · blitz |
 | [python](stack/python.md) | uv · ruff · ty · pytest · modal · typer + rich · pydantic |
-| [ml](stack/ml.md) | pytorch · tyro · jsonl + parquet + polars · marimo · miles · spindle · verifiers + prime-rl · vllm + sglang · harbor · inspect · nnsight |
+| [ml](stack/ml.md) | pytorch · tyro · jsonl + parquet + polars · marimo · miles · spindle · verifiers + prime-rl · vllm + sglang · harbor · inspect · nnsight · lancedb · hex · drama 3 |
 | [agents](stack/agents.md) | opencode · dotagents · exe.dev · ntfy · sakuga · agent-browser · flue |
 | [ops](stack/ops.md) | tailscale · 1password cli · systemd user units |
 
