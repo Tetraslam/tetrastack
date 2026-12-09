@@ -19,6 +19,12 @@ the half of a desktop app that owns the data. one small http server on `127.0.0.
 - **watch out**: when a change alters stored derived data, version it (a column and a constant) and remake in small batches at startup, so the lock is never held long.
 - **shipped in**: post
 
+### [opentui](https://opentui.com)
+anomaly's native terminal ui core written in zig, with rust (`opentui` crate, no javascript), typescript, react and solid bindings, plus framebuffer, native images/video, in-memory snapshot testing and plugin slots.
+- **reach for it when**: a terminal ui or an opencode sidebar/plugin view, where you want flexbox layout, diff/table/media primitives and testable frames without a browser.
+- **watch out**: not yet tried directly here, though already known to be phenomenal — opencode itself is built on it, and opencode is the most-used app on this machine.
+- **not this**: ad-hoc ansi escape loops.
+
 ### [blitz](https://github.com/DioxusLabs/blitz)
 an html and css renderer in rust with no browser behind it. renders a page to pixels, and can hand back where the text, links and images landed.
 - **reach for it when**: a native app has to show html it didn't write (mail, docs) and a webview is off the table.

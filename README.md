@@ -36,7 +36,7 @@ the skill also handles the other direction. "add torph to tetrastack, it's the r
 | [motion](stack/motion.md) | motion · torph · paper shaders · vgpu · dither · dot matrix · conway |
 | [content](stack/content.md) | @pierre/diffs · @pierre/trees · @pierre/highlights · shiki · katex · mermaid · unified |
 | [ship](stack/ship.md) | vitest · convex-test · react doctor · vercel + analytics |
-| [native](stack/native.md) | rune · a local daemon on axum + sqlite · blitz · clap · tokio · clippy + rustfmt · nextest |
+| [native](stack/native.md) | rune · opentui · a local daemon on axum + sqlite · blitz · clap · tokio · clippy + rustfmt · nextest |
 | [python](stack/python.md) | uv · ruff · ty · pytest · modal · typer + rich · pydantic |
 | [ml](stack/ml.md) | pytorch · tyro · jsonl + parquet + polars · marimo · miles · spindle · verifiers + prime-rl · vllm + sglang · harbor · inspect · nnsight · lancedb · hex · drama 3 |
 | [agents](stack/agents.md) | opencode · dotagents · exe.dev · ntfy · sakuga · agent-browser · flue |
