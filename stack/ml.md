@@ -98,8 +98,12 @@ open-weight models on rented gpus. vllm by default; sglang for rollouts with sha
 - **shipped in**: catan-cle, tetrachat, tetravoice
 
 ### [llama.cpp](https://github.com/ggml-org/llama.cpp)
-models on this machine: a named gguf file, an explicit context length, `llama-server` or `llama-cli`.
-- **not this**: ollama.
+models on this machine: `llama serve` in router mode (on-demand load/unload, automatic VRAM/RAM fitting, built-in sidecar pulls for `mmproj` and speculative draft heads) or `llama cli`.
+- **not this**: ollama, lm studio.
+
+### [llmfit](https://github.com/AlexsJones/llmfit)
+right-sizes local models and quants to this machine's GPU VRAM, memory bandwidth, and RAM (with MoE active-parameter accounting and CLI/TUI/JSON output for agents).
+- **reach for it when**: picking what model and quant will fit and run fast on local hardware before pulling weights.
 
 ## evals
 
