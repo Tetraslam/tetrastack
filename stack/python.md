@@ -22,6 +22,11 @@ astral's type checker, written in rust: the third piece next to uv and ruff, fas
 tests. put the whole check in one script (`./check`: ruff, ty, then pytest) so an agent runs what ci would.
 - **shipped in**: catan-cle
 
+### [hypothesis](https://hypothesis.works)
+property-based and stateful testing for python, plugging straight into pytest. covers the python half of the stack where [tear](ship.md#tear) doesn't run.
+- **reach for it when**: parsers, state machines, numerical or trading invariants, or anything where hand-picked examples miss edge cases.
+- **watch out**: not yet tried here.
+
 ### [modal](https://modal.com)
 gpus and long jobs without owning a server: a python function becomes a container with a gpu attached.
 - **reach for it when**: training, evals, batch inference, or anything that needs a gpu for minutes and nothing the rest of the day.
