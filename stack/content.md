@@ -32,3 +32,7 @@ diagrams from text. use the elk layout for anything bigger than a few nodes.
 ### [unified](https://unifiedjs.com) (remark + rehype)
 the markdown pipeline for blogs and docs: gfm, math, sanitize. run rehype-sanitize on anything a user wrote.
 - **shipped in**: tetraslamworld, tetracorp-website
+
+## contextual
+
+- [grim](https://github.com/anomalyco/grim): anomaly's self-hostable (bun + git) multiplayer markdown notebook where people and agents co-edit live over plain http/mcp with full git history. bookmarked as a candidate/reference for `docs.tetraslam.world`; not yet tried here.

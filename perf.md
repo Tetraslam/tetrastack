@@ -45,6 +45,11 @@ benchmarks don't matter. what the user feels does: the thing they wanted is alre
 - record paint marks, layout shifts, placeholder-to-content time, and websocket traffic per page.
 - delay socket messages on purpose (by about 3s) to freeze the loading state and inspect it.
 
+### [strobe](https://github.com/anomalyco/strobe)
+the referee for performance claims: runs base vs head in alternating pairs on isolated cpus and gives a verdict with a confidence interval — or refuses a number it cannot defend. works on web pages, bun/node, or any command (`bunx @hona/strobe run --base ... --head ...`), plus mcp and pr cards.
+- **reach for it when**: claiming a branch or optimization actually made something faster.
+- **watch out**: not yet tried here.
+
 ## agent interfaces
 
 the same rules apply when the wait can't be removed. make the wait legible, and it stops feeling like waiting.

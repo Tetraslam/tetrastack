@@ -64,3 +64,10 @@ lint and format. put both in `./check` with the tests, so an agent runs what ci 
 the test runner: faster than `cargo test`, with each test's output kept separate.
 - **watch out**: not yet tried here.
 
+## emerging
+
+### [blood](https://blood-lang.org)
+anomaly's memory-safe systems language compiling to native and wasm with zero `unsafe`, no gc, no lifetime annotations, refinement types, typed effects (`needs`/`provide` for compile-time-swapped fs/clock/db/http in tests), built-in property testing and finite-state model checking, and batteries-included native gpu ui (`pkg/ui`) and sqlite (`bsqlite`).
+- **reach for it when**: experiments, clis, or small native/wasm tools while it matures — moving fast enough that it may soon rival rust + rune for personal projects.
+- **watch out**: early pre-alpha (`0.0.19` as of dec 2026), breaking changes before 1.0, ownership checker has known gaps, and its crypto/tls are unaudited — do not use in production yet. not yet tried in a real project.
+

@@ -32,14 +32,14 @@ the skill also handles the other direction. "add torph to tetrastack, it's the r
 | [app](stack/app.md) | next 16 · vite outside next · pnpm · tailwind 4 · biome · zod · nuqs |
 | [backend](stack/backend.md) | convex · convex-helpers rls · better auth · autumn · mppx · resend + react email · an errors table instead of sentry |
 | [ai](stack/ai.md) | ai sdk + gateway · ai elements · @pierre/words · opentraces with outcomes · firecrawl |
-| [ui](stack/ui.md) | ui sdk · shadcn on ui sdk or base ui · phosphor · cmdk · sonner · tiptap · dnd-kit · use-stick-to-bottom · hitbox |
+| [ui](stack/ui.md) | ui sdk · shadcn on ui sdk or base ui · phosphor · cmdk · sonner · tiptap · dnd-kit · use-stick-to-bottom · hitbox · knobs |
 | [motion](stack/motion.md) | motion · torph · paper shaders · vgpu · dither · dot matrix · conway |
 | [content](stack/content.md) | @pierre/diffs · @pierre/trees · @pierre/highlights · shiki · katex · mermaid · unified |
 | [ship](stack/ship.md) | vitest · convex-test · tear · react doctor · vercel + analytics |
-| [native](stack/native.md) | rune · opentui · a local daemon on axum + sqlite · blitz · clap · tokio · clippy + rustfmt · nextest |
+| [native](stack/native.md) | rune · opentui · a local daemon on axum + sqlite · blitz · clap · tokio · clippy + rustfmt · nextest · blood (pre-alpha) |
 | [python](stack/python.md) | uv · ruff · ty · pytest · hypothesis · modal · typer + rich · pydantic |
 | [ml](stack/ml.md) | pytorch · tyro · jsonl + parquet + polars · marimo · miles · spindle · verifiers + prime-rl · vllm + sglang · harbor · inspect · nnsight · lancedb · hex · drama 3 |
-| [agents](stack/agents.md) | opencode · dotagents · exe.dev · ntfy · sakuga · agent-browser · flue |
+| [agents](stack/agents.md) | opencode · dotagents · exe.dev · ntfy · sakuga · baku · agent-browser · terminal-control · psychoscript · flue |
 | [ops](stack/ops.md) | tailscale · 1password cli · systemd user units · mercury · tigris |
 
 each entry says what it is, when to reach for it, what to watch out for, and where it shipped.

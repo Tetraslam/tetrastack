@@ -32,9 +32,24 @@ the media cli: `sakuga make` runs any image, video, audio or 3d model and writes
 - **reach for it when**: any generated or edited media, and any time an agent has to check a video, a sound or a model it can't open.
 - **watch out**: check the result with `look` before showing it. never open or play media for the user; give the path.
 
+### [baku](https://github.com/anomalyco/baku)
+agent-first headless blender: a warm daemon with cli (`ba`) and mcp that takes [psychoscript](#psychoscript) instead of arbitrary python, with exact snapshots and rollback.
+- **reach for it when**: procedural 3d scenes, camera/lighting work, mesh inspection, or rendering inside blender without brittle python add-ons.
+- **watch out**: not yet tried here.
+
 ### [agent-browser](https://github.com/vercel-labs/agent-browser)
 a browser an agent drives from the shell: pages as accessibility snapshots with short element refs, so it clicks and types without guessing at pixels.
 - **reach for it when**: testing a web app the way a person would, or a site with no api. headless and muted.
+
+### [terminal-control](https://github.com/anomalyco/terminal-control)
+control, inspect, test, and capture real terminal apps (`termctrl` cli + mcp, backed by ghostty's terminal core), including screenshots and mp4 recordings.
+- **reach for it when**: driving, testing, or recording a tui (`opentui` or any terminal app) the way `agent-browser` drives a web app.
+- **watch out**: not yet tried here.
+
+### [psychoscript](https://psychoscript.com)
+a confined, resumable javascript bytecode vm with zero ambient i/o (no filesystem, network, process, or timers) — programs only reach the outside world through host functions you provide, and can pause, serialize to bytes, and resume later.
+- **reach for it when**: running untrusted or model-generated code against a typed tool api, or keeping long-running agent/user scripts resumable across restarts.
+- **watch out**: not yet tried directly outside opencode's code mode.
 
 ### [flue](https://flueframework.com)
 a typescript framework for agents that live on a server: agents as files, durable sessions that resume after a crash, and channels (slack, github, discord, telegram, linear) built in. from the astro team, on the pi harness.

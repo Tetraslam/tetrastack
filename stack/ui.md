@@ -48,6 +48,11 @@ bigger click and touch targets without moving anything. tailwind utilities that 
 - **reach for it when**: icon buttons, checkboxes and anything else smaller than a fingertip, and rows whose hover should fill the padding around them. `hover:hitbox:bg-muted` and `focus-visible:hitbox:ring-2` style the stretched surface, so the highlight and the target are the same shape.
 - **watch out**: published 2026-11-22 at 0.1.0, so pin it. needs tailwind 4.1 and a positioned control. it takes the control's `::after` and sets `isolation: isolate` on it. neighbors' targets can overlap, so give them separate space, and a parent that clips overflow cuts the target off. disabled controls get no extension.
 
+### [knobs](https://github.com/anomalyco/knobs)
+embeddable, keyboard-first tuning controls, workspace primitives, and review surfaces (`@kitlangton/knobs`) for plain dom, react, and solid: springs, oklch colors, curves, presets, random/mutate, copy back to ts/swift/rust, and zero panel code shipped in production by default.
+- **reach for it when**: dialing in motion, shaders, layout/theme parameters, interactive labs, or building a bespoke review/tuning surface.
+- **watch out**: not yet tried here.
+
 ## comes with shadcn
 
 some shadcn components install these as dependencies. they're fine where a component needs them, but don't choose them on purpose: vaul (drawer), embla (carousel), input-otp, react-day-picker, react-resizable-panels, react-hook-form, date-fns.
