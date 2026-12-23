@@ -39,8 +39,8 @@ the skill also handles the other direction. "add torph to tetrastack, it's the r
 | [native](stack/native.md) | rune · opentui · a local daemon on axum + sqlite · blitz · clap · tokio · clippy + rustfmt · nextest · blood (pre-alpha) |
 | [python](stack/python.md) | uv · ruff · ty · pytest · hypothesis · modal · typer + rich · pydantic |
 | [ml](stack/ml.md) | pytorch · tyro · jsonl + parquet + polars · marimo · miles · spindle · verifiers + prime-rl · vllm + sglang · harbor · inspect · nnsight · lancedb · hex · drama 3 |
-| [agents](stack/agents.md) | opencode · dotagents · exe.dev · ntfy · sakuga · baku · agent-browser · terminal-control · psychoscript · flue |
-| [ops](stack/ops.md) | tailscale · 1password cli · systemd user units · mercury · tigris |
+| [agents](stack/agents.md) | opencode · dotagents · exe.dev · ntfy · sakuga · baku · agent-browser · browse · terminal-control · psychoscript · flue |
+| [ops](stack/ops.md) | tailscale · 1password cli (deadbolt in waiting) · systemd user units · mercury · tigris · thermite |
 
 each entry says what it is, when to reach for it, what to watch out for, and where it shipped.
 

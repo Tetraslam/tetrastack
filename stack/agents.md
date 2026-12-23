@@ -41,6 +41,10 @@ agent-first headless blender: a warm daemon with cli (`ba`) and mcp that takes [
 a browser an agent drives from the shell: pages as accessibility snapshots with short element refs, so it clicks and types without guessing at pixels.
 - **reach for it when**: testing a web app the way a person would, or a site with no api. headless and muted.
 
+### [browse](https://github.com/anomalyco/browse)
+lets an agent drive your real browser (your tabs, logins, and extensions) over mcp: Chromium-family via extension, and Firefox-family (including Zen) via WebExtension or WebDriver BiDi (beta), with clean handoff when a human needs to complete login/2fa/payment.
+- **reach for it when**: a task needs your logged-in sessions or live tabs instead of a clean headless `agent-browser` profile.
+
 ### [terminal-control](https://github.com/anomalyco/terminal-control)
 control, inspect, test, and capture real terminal apps (`termctrl` cli + mcp, backed by ghostty's terminal core), including screenshots and mp4 recordings.
 - **reach for it when**: driving, testing, or recording a tui (`opentui` or any terminal app) the way `agent-browser` drives a web app.
